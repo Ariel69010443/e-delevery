@@ -52,3 +52,4 @@ La documentation interactive de l’API est disponible sur
 
 Pour une application Flutter Web sur une origine différente, configurez
 `CORS_ORIGINS` dans `.env` avec une liste d’origines séparées par des virgules.
+"# e-delevery" 
