@@ -1,0 +1,16 @@
+.neon
+.env
+# Environnement virtuel
+venv/
+.venv/
+
+# Fichiers Python temporaires
+__pycache__/
+*.py[cod]
+
+# Configuration locale
+.env
+
+# IDE
+.vscode/
+.idea/

@@ -1,0 +1,1 @@
+from app.models.utilisateur import Base, Utilisateur
