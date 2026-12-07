@@ -17,7 +17,7 @@ database_url = make_url(DATABASE_URL)
 if database_url.drivername == "postgresql":
     database_url = database_url.set(drivername="postgresql+psycopg2")
 
-engine = create_engine(database_url)
+engine = create_engine(database_url, pool_pre_ping=True, pool_recycle=300)
 
 SessionLocal = sessionmaker(
     bind=engine,
