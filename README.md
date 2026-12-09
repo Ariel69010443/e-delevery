@@ -9,21 +9,35 @@ Depuis ce dossier, installez les dépendances dans l’environnement virtuel :
 python -m pip install -r requirements.txt
 ```
 
-Le fichier `.env` doit définir `DATABASE_URL` et `JWT_SECRET_KEY`. Ne partagez
-pas ce fichier et utilisez une clé secrète longue et aléatoire.
+Le fichier `.env` doit définir `DATABASE_URL` avec la chaîne PostgreSQL de
+votre projet Supabase et `JWT_SECRET_KEY`. Ne partagez pas ce fichier et
+utilisez une clé secrète longue et aléatoire.
 
-Initialisez ou mettez à jour le schéma, puis démarrez l’API :
+Après avoir configuré `DATABASE_URL`, initialisez le schéma Supabase une seule
+fois, puis démarrez l’API :
 
 ```powershell
 python init_db.py
 uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
-`init_db.py` crée les tables des missions et des évaluations et ajoute les
-colonnes manquantes pour les rôles, le code de réception et les motifs
-d’annulation. Les anciens comptes sont considérés comme des comptes client.
-Cette mise à jour est additive ; sauvegardez néanmoins la base avant toute
-évolution de schéma.
+`init_db.py` crée les tables des utilisateurs, missions et évaluations, puis
+ajoute les colonnes manquantes pour les rôles, le code de réception et les
+motifs d’annulation. Les anciens comptes sont considérés comme des comptes
+client. Cette mise à jour est additive ; sauvegardez néanmoins la base avant
+toute évolution de schéma.
+
+Pour Render, définissez également `DATABASE_URL` dans les variables
+d’environnement du service avec la chaîne PostgreSQL fournie par Supabase.
+N’ajoutez pas cette chaîne au dépôt. Sur un nouveau déploiement Render, une fois
+cette variable configurée, ouvrez le Shell du service et exécutez une fois :
+
+```bash
+python init_db.py
+```
+
+Cette étape crée les tables avant que l’API reçoive des inscriptions ou des
+connexions.
 
 La documentation interactive de l’API est disponible sur
 `http://127.0.0.1:8000/docs`.

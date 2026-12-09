@@ -12,6 +12,10 @@ from app.models.utilisateur import Base
 load_dotenv()
 
 DATABASE_URL = os.getenv("DATABASE_URL")
+if not DATABASE_URL:
+    raise RuntimeError(
+        "DATABASE_URL is not set. Configure it with your Supabase connection string."
+    )
 
 database_url = make_url(DATABASE_URL)
 if database_url.drivername == "postgresql":
